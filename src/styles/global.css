@@ -1,0 +1,220 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap");
+
+/* ---------- Tokens : change les couleurs ici ---------- */
+:root {
+  --pitch: #0f5b3a;
+  --pitch-dark: #0a3d28;
+  --chalk: #f6f7f4;
+  --white: #ffffff;
+  --ink: #14211b;
+  --muted: #5d6b63;
+  --line: #d9dfd9;
+  --yellow: #f4c20d; /* carton jaune : accent / focus */
+  --red: #d7263d; /* carton rouge : erreurs / suppression */
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+
+  --radius: 6px;
+  --shadow: 0 1px 2px rgba(10, 61, 40, 0.08), 0 6px 18px rgba(10, 61, 40, 0.06);
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--chalk);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0 0 0.5rem;
+}
+h1 {
+  font-size: 2.6rem;
+}
+h2 {
+  font-size: 1.9rem;
+}
+h3 {
+  font-size: 1.35rem;
+}
+p {
+  margin: 0 0 1rem;
+}
+a {
+  color: var(--pitch);
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+  padding-block: 2rem;
+}
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.row-between {
+  justify-content: space-between;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  font: 600 1rem var(--font-body);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.btn-primary {
+  background: var(--pitch);
+  color: var(--white);
+}
+.btn-primary:hover {
+  background: var(--pitch-dark);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--pitch);
+  border-color: var(--pitch);
+}
+.btn-secondary:hover {
+  background: rgba(15, 91, 58, 0.08);
+}
+.btn-danger {
+  background: var(--red);
+  color: var(--white);
+}
+.btn-block {
+  width: 100%;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Formulaires ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+.field label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.field input,
+.field select,
+.field textarea {
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--pitch);
+  box-shadow: 0 0 0 3px rgba(244, 194, 13, 0.55);
+}
+.field-hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.form-grid {
+  display: grid;
+  gap: 0 1rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ---------- Messages ---------- */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.alert-error {
+  background: #fdecee;
+  color: #8f1527;
+  border-left: 4px solid var(--red);
+}
+
+/* ---------- Cartes & badges ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--line);
+}
+.badge-ok {
+  background: #d9efe3;
+  color: var(--pitch-dark);
+}
+.badge-warn {
+  background: #fdf0b8;
+  color: #6b5300;
+}
+.badge-off {
+  background: #fdecee;
+  color: #8f1527;
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2.1rem;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
