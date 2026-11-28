@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
-import { login } from "../../Redux/actions/authActions";
+import { store } from "../../Redux/store";
+import { login } from "../../Redux/ActionsCreator";
 import "../../styles/auth.css";
 
 export default function Login() {
@@ -13,18 +14,19 @@ export default function Login() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!username || !password) {
+      setError("Veuillez remplir tous les champs.");
+      return;
+    }
+    if (!store.getState().user.users.some(user => user.username === username && user.password === password)) {
+      setError("Nom d'utilisateur ou mot de passe incorrect.");
+      return;
+    }
     setError("");
-
-    Promise.resolve(dispatch(login(username, password)))
-      .then((result) => {
-        if (result?.error) {
-          setError(result.error);
-          return;
-        }
-
-        navigate("/");
-      })
-      .catch((err) => setError(err.message || "Connexion impossible."));
+    setUsername("");
+    setPassword("");
+    dispatch(login(username));
+    navigate("/", { replace: true });
   };
 
   return (

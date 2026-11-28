@@ -1,8 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { AddUser } from "../../Redux/ActionsCreator";
+import { store } from "../../Redux/store";
 import "../../styles/auth.css";
 
 export default function Register() {
+  const dispatch = useDispatch();
   const [nom, setNom] = useState("");
   const [prenom, setPrenom] = useState("");
   const [username, setUsername] = useState("");
@@ -10,18 +15,35 @@ export default function Register() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
-
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (password !== confirmPassword) {
       setError("Les mots de passe ne correspondent pas.");
       return;
-    } else {
-      // TODO (Redux) : dispatch(register(user)) puis navigate("/login")
+    }if (!nom || !prenom || !username || !email || !password) {
+      setError("Veuillez remplir tous les champs.");
+      return;
+    }if (store.getState().user.users.some(user => user.email === email)) {
+      setError("Cet email est déjà utilisé.");
+      return;
+    }if (store.getState().user.users.some(user => user.username === username)) {
+      setError("Ce nom d'utilisateur est déjà utilisé.");
+      return;
+    }
       setError("");
-      }
-    
+      setNom("");
+      setPrenom("");
+      setUsername("");
+      setEmail("");
+      setPassword("");
+      setConfirmPassword("");
+      dispatch(AddUser({ nom, prenom, username, email, password }));
+      console.log(store.getState());
+      console.log(error);
+      navigate("/login");
+
   };
 
   return (
