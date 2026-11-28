@@ -24,6 +24,7 @@ export function NavBar() {
           </NavLink>
 
           <ul className="navbar-links">
+            <li><NavLink to="/" className="navbar-link">Accueil</NavLink></li>
             <li><NavLink to="/about" className="navbar-link">À propos</NavLink></li>
             <li><NavLink to="/leagues" className="navbar-link">Championnats</NavLink></li>
             <li><NavLink to="/clubs" className="navbar-link">Clubs</NavLink></li>
