@@ -1,6 +1,11 @@
 import { combineReducers } from "redux";
-import { userReducer } from "./Reducers/UserReduser";
+import { AuthReducer } from "./Reducers/authReducer";
+import { leagueReducer } from "./Reducers/leagueReducer";
+
+import { matchReducer } from "./Reducers/matchReducer";
 
 export const rootReducer = combineReducers({
-  user: userReducer,
+  user: AuthReducer,
+  league: leagueReducer,
+  match: matchReducer,
 });

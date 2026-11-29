@@ -1,7 +1,8 @@
 import "../../styles/home.css";
 
-export default function MatchCard({ match }) {
+export default function MatchCard() {
   return (
+    {/*
     <article className="match-card">
       <div className="match-main">
         <div className="match-team match-team-home">{match.home}</div>
@@ -17,6 +18,6 @@ export default function MatchCard({ match }) {
           {match.status}
         </span>
       </div>
-    </article>
+    </article>*/}
   );
 }

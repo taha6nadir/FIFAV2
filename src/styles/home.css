@@ -2,10 +2,20 @@
 .page-head { margin-bottom: 1.5rem; }
 .page-sub { color: var(--muted); margin: 0; }
 
+/* ===== Cartes championnat : saison au-dessus, nombre de clubs en dessous ===== */
+.entity-card .row-between {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
 .stats-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 2.5rem; }
 
 .section-title { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
 .section-title::after { content: ""; flex: 1; height: 2px; background: var(--line); }
+
+.details-stats { margin: 1.25rem 0 0; }
+.details-stats .stat-value { font-size: 2rem; }
 
 /* ===== Carte de match (reutilisable dans MatchList) ===== */
 .match-list { display: grid; gap: 1rem; }

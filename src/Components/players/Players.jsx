@@ -1,4 +1,3 @@
-import { players } from "../../mockData";
 import "../../styles/home.css";
 
 export default function Players() {
@@ -10,7 +9,7 @@ export default function Players() {
       </div>
 
       <div className="grid">
-        {players.map((player) => (
+        {/* {{players.map((player) => (
           <article className="card entity-card" key={player.id}>
             <h3 className="entity-title">{player.name}</h3>
             <p className="entity-meta">{player.club}</p>
@@ -19,7 +18,7 @@ export default function Players() {
               <span>N° {player.number}</span>
             </div>
           </article>
-        ))}
+        ))}*/}
       </div>
     </main>
   );

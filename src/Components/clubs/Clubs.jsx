@@ -1,4 +1,4 @@
-import { clubs } from "../../mockData";
+
 import "../../styles/home.css";
 
 export default function Clubs() {
@@ -10,16 +10,16 @@ export default function Clubs() {
       </div>
 
       <div className="grid">
-        {clubs.map((club) => (
-          <article className="card entity-card" key={club.id}>
-            <h3 className="entity-title">{club.name}</h3>
-            <p className="entity-meta">{club.city}</p>
+        {/* {clubs.map((club) => ( */}
+          {/* <article className="card entity-card" key={club.id}> */}
+            {/* <h3 className="entity-title">{club.name}</h3> */}
+            {/* <p className="entity-meta">{club.city}</p> */}
             <div className="row row-between">
-              <span className="badge">{club.league}</span>
-              <span>{club.players} joueurs</span>
+              {/* <span className="badge">{club.league}</span> */}
+              {/* <span>{club.players} joueurs</span> */}
             </div>
-          </article>
-        ))}
+          {/* </article> */}
+        {/* ))} */}
       </div>
     </main>
   );

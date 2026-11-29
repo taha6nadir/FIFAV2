@@ -1,8 +1,9 @@
 import MatchCard from "./MatchCard";
-import { matches } from "../../mockData";
+import { store } from "../../Redux/store";
 import "../../styles/home.css";
 
 export default function Matchs() {
+  // const  matchs = store.getState().match;
   return (
     <main className="container">
       <div className="page-head">
@@ -11,9 +12,9 @@ export default function Matchs() {
       </div>
 
       <div className="match-list">
-        {matches.map((match) => (
-          <MatchCard key={match.id} match={match} />
-        ))}
+        {/* {matchs.map((match) => ( */}
+          {/* <MatchCard key={match.id} match={match} /> */}
+        {/* ))} */}
       </div>
     </main>
   );
