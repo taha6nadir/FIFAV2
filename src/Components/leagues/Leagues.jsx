@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { fetchLeagues } from "../../Redux/ActionsCreator";
 import ListToolbar from "../common/ListToolbar";
 import Loader from "../common/Loader";
+import { sortBy } from "../common/sortUtils";
 import "../../styles/home.css";
 
 export default function Leagues() {
@@ -13,6 +14,7 @@ export default function Leagues() {
   const [search, setSearch] = useState("");
   const [country, setCountry] = useState("");
   const [status, setStatus] = useState("");
+  const [sort, setSort] = useState("");
 
   useEffect(() => {
     dispatch(fetchLeagues());
@@ -25,7 +27,7 @@ export default function Leagues() {
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return leagues.filter((league) => {
+    const result = leagues.filter((league) => {
       const matchesSearch =
         !query ||
         [league.name, league.country, league.season]
@@ -36,12 +38,18 @@ export default function Leagues() {
         (!status || league.status === status)
       );
     });
-  }, [leagues, search, country, status]);
+    return sortBy(result, sort, {
+      name: (league) => league.name,
+      country: (league) => league.country,
+      clubs: (league) => league.statistics?.clubs ?? 0,
+    });
+  }, [leagues, search, country, status, sort]);
 
   const reset = () => {
     setSearch("");
     setCountry("");
     setStatus("");
+    setSort("");
   };
 
   const handleFilterChange = (name, value) => {
@@ -92,6 +100,15 @@ export default function Leagues() {
           },
         ]}
         onFilterChange={handleFilterChange}
+        sort={sort}
+        onSortChange={setSort}
+        sortOptions={[
+          { value: "", label: "Trier par..." },
+          { value: "name:asc", label: "Nom (A → Z)" },
+          { value: "name:desc", label: "Nom (Z → A)" },
+          { value: "country:asc", label: "Pays (A → Z)" },
+          { value: "clubs:desc", label: "Nombre de clubs" },
+        ]}
         onReset={reset}
         count={filtered.length}
         total={leagues.length}

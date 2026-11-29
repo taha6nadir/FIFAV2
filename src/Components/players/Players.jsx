@@ -5,6 +5,7 @@ import { fetchclubs } from "../../Redux/ActionsCreator";
 import ListToolbar from "../common/ListToolbar";
 import Loader from "../common/Loader";
 import PlayerAvatar from "../common/PlayerAvatar";
+import { sortBy } from "../common/sortUtils";
 import "../../styles/home.css";
 
 export default function Players() {
@@ -15,6 +16,7 @@ export default function Players() {
   const [search, setSearch] = useState("");
   const [club, setClub] = useState("");
   const [position, setPosition] = useState("");
+  const [sort, setSort] = useState("");
 
   useEffect(() => {
     dispatch(fetchclubs());
@@ -27,7 +29,7 @@ export default function Players() {
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return players.filter((player) => {
+    const result = players.filter((player) => {
       const matchesSearch =
         !query ||
         [player.name, player.club]
@@ -38,12 +40,19 @@ export default function Players() {
         (!position || player.position === position)
       );
     });
-  }, [players, search, club, position]);
+    return sortBy(result, sort, {
+      name: (player) => player.name,
+      number: (player) => Number(player.number) || 0,
+      matchs: (player) => Number(player.matchsJoues) || 0,
+      buts: (player) => Number(player.buts) || 0,
+    });
+  }, [players, search, club, position, sort]);
 
   const reset = () => {
     setSearch("");
     setClub("");
     setPosition("");
+    setSort("");
   };
 
   const handleFilterChange = (name, value) => {
@@ -91,6 +100,16 @@ export default function Players() {
           },
         ]}
         onFilterChange={handleFilterChange}
+        sort={sort}
+        onSortChange={setSort}
+        sortOptions={[
+          { value: "", label: "Trier par..." },
+          { value: "name:asc", label: "Nom (A → Z)" },
+          { value: "name:desc", label: "Nom (Z → A)" },
+          { value: "number:asc", label: "Numéro (croissant)" },
+          { value: "matchs:desc", label: "Matchs joués" },
+          { value: "buts:desc", label: "Buts" },
+        ]}
         onReset={reset}
         count={filtered.length}
         total={players.length}

@@ -43,6 +43,7 @@ export default function PlayerDetails() {
           <PlayerAvatar player={player} large />
           <div>
             <h2>{player.name}</h2>
+            <p className="entity-meta">Âge : {player.age || "—"}</p>
             <p className="entity-meta">{player.country || "—"}</p>
             <p className="page-sub">Club : {player.club || "—"}</p>
             <div className="row row-between">

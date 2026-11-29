@@ -6,6 +6,7 @@ import "../../styles/home.css";
 
 const emptyForm = {
   name: "",
+  age: "",
   country: "",
   club: "",
   position: "",
@@ -17,6 +18,7 @@ const emptyForm = {
 
 const fromPlayer = (player) => ({
   name: player.name,
+  age: player.age ?? "",
   country: player.country || "",
   club: player.club || "",
   position: player.position || "",
@@ -59,6 +61,7 @@ export default function AjouterPlayer({ player }) {
     const club = clubs.find((item) => item.name === form.club);
     const mapped = {
       name: form.name.trim(),
+      age: Number(form.age) || 0,
       country: form.country.trim() || club?.country || "",
       club: form.club,
       position: form.position.trim(),
@@ -156,15 +159,28 @@ export default function AjouterPlayer({ player }) {
             </div>
           </div>
 
-          <div className="field">
-            <label htmlFor="player-photo">Photo (URL)</label>
-            <input
-              id="player-photo"
-              name="photo"
-              type="text"
-              value={form.photo}
-              onChange={handleChange}
-            />
+          <div className="form-grid">
+            <div className="field">
+              <label htmlFor="player-age">Âge</label>
+              <input
+                id="player-age"
+                name="age"
+                type="number"
+                min="0"
+                value={form.age}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="player-photo">Photo (URL)</label>
+              <input
+                id="player-photo"
+                name="photo"
+                type="text"
+                value={form.photo}
+                onChange={handleChange}
+              />
+            </div>
           </div>
 
           <div className="form-grid">

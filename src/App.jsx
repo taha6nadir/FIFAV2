@@ -1,6 +1,7 @@
 import './App.css';
 import Login from './Components/auth/Login';
 import Register from './Components/auth/Register';
+import Logout from './Components/auth/Logout';
 import { Home } from './Pages/Home';
 import About from './Pages/About';
 import Leagues from './Components/leagues/Leagues';
@@ -29,7 +30,10 @@ function App() {
   const { pathname } = useLocation();
   const currentUser = useSelector((state) => state.user.currentUser);
   const normalizedPath = pathname.toLowerCase();
-  const isAuthPage = normalizedPath === "/login" || normalizedPath === "/register";
+  const isAuthPage =
+    normalizedPath === "/login" ||
+    normalizedPath === "/register" ||
+    normalizedPath === "/logout";
   const protectedRoute = (element) => currentUser ? element : <Navigate to="/login" replace />;
   const publicRoute = (element) => currentUser ? <Navigate to="/" replace /> : element;
 
@@ -58,6 +62,7 @@ function App() {
         <Route path="/players/:id" element={protectedRoute(<PlayerDetails />)} />
         <Route path="/login" element={publicRoute(<Login />)} />
         <Route path="/register" element={publicRoute(<Register />)} />
+        <Route path="/logout" element={<Logout />} />
         <Route path="*" element={protectedRoute(<NotFound />)} />
       </Routes>
 

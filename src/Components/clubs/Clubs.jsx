@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { fetchclubs, fetchLeagues } from "../../Redux/ActionsCreator";
 import ListToolbar from "../common/ListToolbar";
 import Loader from "../common/Loader";
+import { sortBy } from "../common/sortUtils";
 import "../../styles/home.css";
 
 export default function Clubs() {
@@ -13,6 +14,8 @@ export default function Clubs() {
   const leagues = useSelector((state) => state.league.leagues);
   const [search, setSearch] = useState("");
   const [league, setLeague] = useState("");
+  const [minPlayers, setMinPlayers] = useState("");
+  const [sort, setSort] = useState("");
 
   useEffect(() => {
     dispatch(fetchclubs());
@@ -21,18 +24,29 @@ export default function Clubs() {
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return clubs.filter((club) => {
+    const result = clubs.filter((club) => {
       const matchesSearch =
         !query ||
         [club.name, club.city]
           .some((value) => String(value ?? "").toLowerCase().includes(query));
-      return matchesSearch && (!league || club.league === league);
+      return (
+        matchesSearch &&
+        (!league || club.league === league) &&
+        (!minPlayers || (Number(club.players) || 0) >= Number(minPlayers))
+      );
     });
-  }, [clubs, search, league]);
+    return sortBy(result, sort, {
+      name: (club) => club.name,
+      players: (club) => Number(club.players) || 0,
+      matchs: (club) => Number(club.matchsJoues) || 0,
+    });
+  }, [clubs, search, league, minPlayers, sort]);
 
   const reset = () => {
     setSearch("");
     setLeague("");
+    setMinPlayers("");
+    setSort("");
   };
 
   return (
@@ -67,10 +81,31 @@ export default function Clubs() {
               })),
             ],
           },
+          {
+            name: "players",
+            label: "Nombre de joueurs",
+            value: minPlayers,
+            options: [
+              { value: "", label: "Tous les clubs" },
+              { value: "10", label: "10 joueurs ou plus" },
+              { value: "20", label: "20 joueurs ou plus" },
+              { value: "25", label: "25 joueurs ou plus" },
+            ],
+          },
         ]}
         onFilterChange={(name, value) => {
           if (name === "league") setLeague(value);
+          if (name === "players") setMinPlayers(value);
         }}
+        sort={sort}
+        onSortChange={setSort}
+        sortOptions={[
+          { value: "", label: "Trier par..." },
+          { value: "name:asc", label: "Nom (A → Z)" },
+          { value: "name:desc", label: "Nom (Z → A)" },
+          { value: "players:desc", label: "Joueurs (décroissant)" },
+          { value: "matchs:desc", label: "Matchs joués" },
+        ]}
         onReset={reset}
         count={filtered.length}
         total={clubs.length}

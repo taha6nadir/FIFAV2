@@ -24,9 +24,10 @@ export function Home() {
 
   const loading = leaguesLoading || clubsLoading || playersLoading || matchsLoading;
   const errors = [leaguesError, clubsError, playersError, matchsError].filter(Boolean);
-  const lastMatchs = [...matchs]
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-    .slice(0, 3);
+  const prochainsMatchs = matchs
+    .filter((match) => match.status === "à venir")
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+    .slice(0, 5);
 
   const logosByClub = new Map(clubs.map((club) => [club.name, club.logo]));
 
@@ -69,12 +70,12 @@ export function Home() {
 
       <section>
         <div className="section-title">
-          <h2>Derniers matchs</h2>
+          <h2>Prochains matchs</h2>
           <Link to="/matchs" className="btn btn-sm btn-secondary">Voir tout</Link>
         </div>
         <div className="match-list">
-          {lastMatchs.length ? (
-            lastMatchs.map((match) => (
+          {prochainsMatchs.length ? (
+            prochainsMatchs.map((match) => (
               <MatchCard
                 key={match.id}
                 match={match}
@@ -83,7 +84,7 @@ export function Home() {
               />
             ))
           ) : (
-            <p className="empty-state">Aucun match disponible.</p>
+            <p className="empty-state">Aucun match à venir.</p>
           )}
         </div>
       </section>

@@ -222,6 +222,7 @@ export const fetchclubs = () => {
             players.push({
               id: Number(player.id),
               name: player.displayName || player.fullName || "",
+              age: Number(player.age) || 0,
               country: NATIONALITY_FR[citizenship] || citizenship,
               club: clubName,
               position: player.position?.displayName || "",

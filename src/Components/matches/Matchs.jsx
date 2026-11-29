@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { fetchclubs, fetchMatchs } from "../../Redux/ActionsCreator";
 import ListToolbar from "../common/ListToolbar";
 import Loader from "../common/Loader";
+import { sortBy } from "../common/sortUtils";
 import "../../styles/home.css";
 
 export default function Matchs() {
@@ -14,6 +15,7 @@ export default function Matchs() {
   const [search, setSearch] = useState("");
   const [league, setLeague] = useState("");
   const [status, setStatus] = useState("");
+  const [sort, setSort] = useState("");
 
   useEffect(() => {
     dispatch(fetchMatchs());
@@ -35,7 +37,7 @@ export default function Matchs() {
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return matchs.filter((match) => {
+    const result = matchs.filter((match) => {
       const matchesSearch =
         !query ||
         [match.homeClub, match.awayClub]
@@ -46,12 +48,18 @@ export default function Matchs() {
         (!status || match.status === status)
       );
     });
-  }, [matchs, search, league, status]);
+    return sortBy(result, sort, {
+      date: (match) => `${match.date ?? ""} ${match.time ?? ""}`,
+      home: (match) => match.homeClub,
+      away: (match) => match.awayClub,
+    });
+  }, [matchs, search, league, status, sort]);
 
   const reset = () => {
     setSearch("");
     setLeague("");
     setStatus("");
+    setSort("");
   };
 
   const handleFilterChange = (name, value) => {
@@ -101,6 +109,14 @@ export default function Matchs() {
           },
         ]}
         onFilterChange={handleFilterChange}
+        sort={sort}
+        onSortChange={setSort}
+        sortOptions={[
+          { value: "", label: "Trier par..." },
+          { value: "date:asc", label: "Date (plus proche)" },
+          { value: "date:desc", label: "Date (plus récente)" },
+          { value: "home:asc", label: "Club à domicile (A → Z)" },
+        ]}
         onReset={reset}
         count={filtered.length}
         total={matchs.length}

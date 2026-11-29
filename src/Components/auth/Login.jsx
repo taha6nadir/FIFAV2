@@ -19,7 +19,7 @@ export default function Login() {
       return;
     }
     if (!store.getState().user.users.some(user => user.username === username && user.password === password)) {
-      setError("Nom d'utilisateur ou mot de passe incorrect.");
+      setError("login ou mot de passe n’est pas valide");
       return;
     }
     setError("");

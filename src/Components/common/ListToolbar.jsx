@@ -10,6 +10,9 @@ export default function ListToolbar({
   onReset,
   count,
   total,
+  sort,
+  onSortChange,
+  sortOptions = [],
 }) {
   return (
     <div className="toolbar">
@@ -23,6 +26,19 @@ export default function ListToolbar({
           onChange={(event) => onSearchChange(event.target.value)}
         />
       </div>
+
+      {sortOptions.length > 0 && onSortChange && (
+        <select
+          aria-label="Trier par"
+          name="sort"
+          value={sort}
+          onChange={(event) => onSortChange(event.target.value)}
+        >
+          {sortOptions.map(({ value, label }) => (
+            <option key={value} value={value}>{label}</option>
+          ))}
+        </select>
+      )}
 
       <div className="toolbar-filters">
         {filters.map((filter) => (

@@ -1,16 +1,7 @@
-import { useDispatch } from "react-redux";
-import { NavLink, useNavigate } from "react-router-dom";
-import { logout } from "../../Redux/ActionsCreator";
+import { Link, NavLink } from "react-router-dom";
 import "../../styles/common.css";
 
 export function NavBar() {
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-
-  function handleLogout() {
-    dispatch(logout());
-    navigate("/login", { replace: true });
-  }
   return (
     <header className="navbar">
       <nav className="navbar-inner" aria-label="Navigation principale">
@@ -33,9 +24,7 @@ export function NavBar() {
           </ul>
         </div>
 
-        <button type="button" className="btn navbar-logout" onClick={handleLogout}>
-          Déconnexion
-        </button>
+        <Link to="/logout" className="btn navbar-logout">Déconnexion</Link>
       </nav>
     </header>
   );

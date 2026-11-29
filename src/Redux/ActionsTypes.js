@@ -13,7 +13,7 @@ export const FETCH_LEAGUES_SUCCESS = "FETCH_LEAGUES_SUCCESS";
 export const FETCH_LEAGUES_FAILURE = "FETCH_LEAGUES_FAILURE";
 
 // à incrémenter quand le mapping des clubs/joueurs change
-export const CLUBS_DATA_VERSION = 2;
+export const CLUBS_DATA_VERSION = 3;
 
 //clubActions
 export const ADD_CLUB = "ADD_CLUB";
