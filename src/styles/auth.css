@@ -1,8 +1,9 @@
-/* Login + Register : un terrain à gauche, le formulaire à droite */
+/* ============ Split auth : vrai terrain, formulaire sobre ============ */
 .auth {
   min-height: 100vh;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  background: var(--bg);
 }
 
 .auth-pitch {
@@ -10,72 +11,137 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 3rem;
-  color: var(--white);
-  background: var(--pitch);
+  min-width: 0;
+  padding: clamp(2rem, 5vw, 4rem);
+  color: #f5f2ea;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 12%, rgba(245, 242, 234, 0.028) 12% 24%),
+    linear-gradient(150deg, #1b4a35 0%, #153a2b 55%, #0f2b20 100%);
   overflow: hidden;
+  isolation: isolate;
 }
+/* bandes de tonte + cercle central */
+.auth-pitch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 11.5%,
+    rgba(245, 242, 234, 0.07) 11.5% 11.8%
+  );
+}
+.auth-pitch::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  z-index: -1;
+  width: min(58%, 26rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(245, 242, 234, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px rgba(245, 242, 234, 0.06) inset;
+}
+
 .auth-pitch svg {
   position: absolute;
   inset: 0;
+  z-index: -1;
   width: 100%;
   height: 100%;
-  stroke: rgba(255, 255, 255, 0.28);
   fill: none;
-  stroke-width: 3;
+  stroke: rgba(245, 242, 234, 0.3);
+  stroke-width: 2;
 }
 .auth-pitch-text {
   position: relative;
-  max-width: 22rem;
+  max-width: 24rem;
 }
 .auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-family: var(--font-display);
   font-size: 1.4rem;
   font-weight: 700;
-  margin-bottom: 1rem;
+  letter-spacing: 0;
+  color: #f5f2ea;
+  margin-bottom: 1.25rem;
+}
+.auth-brand::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: var(--accent-2);
+  border-radius: 1px;
 }
 .auth-pitch h2 {
-  font-size: 3rem;
-  margin-bottom: 0.75rem;
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  line-height: 1.1;
+  margin-bottom: 0.9rem;
+  color: #ffffff;
 }
 .auth-pitch p {
-  color: rgba(255, 255, 255, 0.85);
   margin: 0;
+  max-width: 34ch;
+  color: rgba(245, 242, 234, 0.82);
+  font-size: 0.98rem;
 }
 
 .auth-panel {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1.5rem;
+  min-width: 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
 }
 .auth-form {
-  width: min(440px, 100%);
+  width: min(460px, 100%);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+  animation: auth-in 200ms var(--ease) both;
+}
+@keyframes auth-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
 .auth-form h1 {
-  color: var(--pitch-dark);
+  margin-bottom: 0.35rem;
+  color: var(--accent);
 }
+.auth-form .field label { color: var(--text-muted); }
 .auth-sub {
-  color: var(--muted);
+  color: var(--text-muted);
   margin-bottom: 1.75rem;
-}
-.auth-switch {
-  margin-top: 1.25rem;
   font-size: 0.95rem;
 }
+.auth-switch {
+  margin: 1.35rem 0 0;
+  font-size: 0.92rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+.auth-switch a { font-weight: 600; }
 
-@media (max-width: 860px) {
-  .auth {
-    grid-template-columns: 1fr;
-  }
-  .auth-pitch {
-    padding: 1.5rem;
-    min-height: 190px;
-  }
-  .auth-pitch h2 {
-    font-size: 2rem;
-  }
-  .auth-pitch p {
-    display: none;
-  }
+@media (max-width: 900px) {
+  .auth { grid-template-columns: minmax(0, 1fr); }
+  .auth-pitch { min-height: 210px; padding: 2rem 1.5rem 1.75rem; }
+  .auth-pitch::after { top: 38%; }
+  .auth-pitch-text { max-width: 32rem; }
+  .auth-pitch h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+  .auth-pitch p { font-size: 0.9rem; }
+  .auth-panel { padding: 1.25rem 1rem 2rem; }
+}
+
+@media (max-width: 380px) {
+  .auth-pitch { min-height: 190px; padding: 1.5rem 1.1rem; }
+  .auth-brand { margin-bottom: 0.75rem; }
+  .auth-form { padding: 1.25rem 1rem; }
 }

@@ -1,124 +1,421 @@
-/* ===== Home (dashboard) ===== */
-.page-head { margin-bottom: 1.5rem; }
-.page-sub { color: var(--muted); margin: 0; }
-
-/* ===== Cartes championnat : saison au-dessus, nombre de clubs en dessous ===== */
-.entity-card .row-between {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35rem;
+/* ============ En-têtes de page (filigrane ballon) ============ */
+.page-head {
+  position: relative;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  padding-right: 76px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23a8863c' stroke-opacity='.55' stroke-width='1.5'/%3E%3Cpath d='M16 9l5 3.6-1.9 5.8h-6.2L11 12.6z' fill='%23a8863c' fill-opacity='.55'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 56px 56px;
+}
+.page-head::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin-top: 0.9rem;
+  background: var(--accent-2);
+}
+.page-head h1 { margin-bottom: 0.4rem; color: var(--accent); }
+.page-sub {
+  margin: 0;
+  max-width: 70ch;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+.entity-title {
+  margin: 0 0 0.35rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.entity-meta {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
 }
 
-.stats-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 2.5rem; }
+/* ============ Grilles et cartes d'entité ============ */
+.stats-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  margin-bottom: 2.25rem;
+}
+.entity-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: border-color var(--t), box-shadow var(--t);
+}
+/* ligne de touche en bas de carte */
+.entity-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+  opacity: 0.45;
+  pointer-events: none;
+}
+.entity-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-2);
+}
+.entity-card .row-between {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.entity-card .entity-actions { margin-top: auto; padding-top: 0.6rem; }
 
-.section-title { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
-.section-title::after { content: ""; flex: 1; height: 2px; background: var(--line); }
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0 1rem;
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.details-stats { margin: 1.5rem 0 0; }
+.details-stats .stat-value { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
 
-.details-stats { margin: 1.25rem 0 0; }
-.details-stats .stat-value { font-size: 2rem; }
-.club-logo { display: block; width: 48px; height: 48px; object-fit: contain; margin-bottom: 0.6rem; }
-.club-logo-large { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; }
-.player-photo { display: block; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-bottom: 0.6rem; background: var(--line); }
-.player-photo-large { width: 88px; height: 88px; margin-bottom: 0; flex-shrink: 0; }
-.player-photo-fallback { display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--red); }
-.match-result { margin: 0.6rem 0 0; font-size: 1.5rem; font-weight: 700; }
-.match-score-cards { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; }
-.match-score-card { flex: 1 1 220px; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
-.match-score { font-size: 2.5rem; font-weight: 700; color: var(--red); }
+/* ============ Logos et avatars ============ */
+.club-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  margin-bottom: 0.75rem;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+.club-logo-large {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  flex-shrink: 0;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.player-photo {
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 0.75rem;
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+}
+.player-photo-large {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 0;
+  flex-shrink: 0;
+  border-color: var(--accent);
+}
+.player-photo-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--surface-2);
+}
+.player-photo-large.player-photo-fallback { font-size: 2rem; }
 
-/* ===== Carte de match (reutilisable dans MatchList) ===== */
+/* ============ Détail de match ============ */
+.match-result {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-score);
+  font-size: clamp(2rem, 3.5vw, 2.7rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.match-score-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.match-score-card {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 1.25rem;
+  text-align: center;
+  background: var(--surface);
+  background-image: repeating-linear-gradient(90deg, transparent 0 20px, var(--pitch-stripe) 20px 40px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.match-score {
+  font-family: var(--font-score);
+  font-size: clamp(2.8rem, 5vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+/* ============ Scoreboard / billet de match (Home) ============ */
 .match-list { display: grid; gap: 1rem; }
 .match-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
   overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--t), box-shadow var(--t);
+}
+.match-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-2);
 }
 .match-main {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
-  padding: 1.25rem 1.25rem 1rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem 1.4rem 1.15rem;
+  background-image: repeating-linear-gradient(90deg, transparent 0 24px, var(--pitch-stripe) 24px 48px);
 }
-.match-team { display: flex; align-items: center; gap: 0.45rem; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+.match-team {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
 .match-team-home { justify-content: flex-end; text-align: right; }
 .match-team-away { justify-content: flex-start; text-align: left; }
-.match-logo { width: 30px; height: 30px; object-fit: contain; flex-shrink: 0; }
-.match-card-teams { display: flex; align-items: center; flex-wrap: nowrap; gap: 0.35rem; margin: 0 0 0.6rem; font-size: 1rem; line-height: 1.2; }
-.match-card-team { display: inline-flex; align-items: center; gap: 0.3rem; min-width: 0; flex: 1 1 0; }
+.match-logo { position: relative; width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; }
+
+/* cercle central du terrain derrière le score */
+.match-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 92px;
+}
+.match-center::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78px;
+  height: 78px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.match-vs {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-score);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.1rem 0.85rem;
+  border-radius: var(--r-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.match-date {
+  position: relative;
+  z-index: 1;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.match-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1.4rem;
+  background: var(--surface-2);
+  border-top: 1px dashed var(--border);
+}
+.match-league {
+  margin-right: auto;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* ============ Cartes de match dans la liste (/matchs) ============ */
+.match-card-teams {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  min-width: 0;
+  margin: 0 0 0.6rem;
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  line-height: 1.2;
+}
+.match-card-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  flex: 1 1 0;
+}
 .match-card-team-home { justify-content: flex-end; text-align: right; }
 .match-card-team-away { justify-content: flex-start; text-align: left; }
-.match-card-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.match-card-sep { flex-shrink: 0; color: var(--muted); }
+.match-card-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.match-card-sep { flex-shrink: 0; color: var(--accent-2); font-weight: 700; }
 .club-logo-inline { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; }
-.match-center { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; min-width: 90px; }
-.match-vs { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--white); background: var(--pitch); padding: 0.1rem 0.7rem; border-radius: 999px; }
-.match-date { font-size: 0.85rem; color: var(--muted); }
-.match-foot {
-  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
-  padding: 0.7rem 1.25rem;
-  background: var(--chalk); border-top: 1px solid var(--line);
-}
-.match-league { font-weight: 600; margin-right: auto; }
 
-/* ===== About ===== */
-.about { max-width: 860px; }
-.about-card { border-top: 6px solid var(--pitch); }
+/* ============ À propos ============ */
+.about { max-width: 920px; }
+.about-card { border-top: 2px solid var(--accent); }
+.about-card p { max-width: 74ch; }
 .about-card p:last-child { margin-bottom: 0; }
+.about-section { margin-top: 2.25rem; }
 
-@media (max-width: 560px) {
-  .match-main { grid-template-columns: 1fr; text-align: center; gap: 0.5rem; }
-  .match-team-home, .match-team-away { text-align: center; }
+.feature-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
 }
-
-/* ===== Page 404 ===== */
-.notfound {
-  min-height: 65vh;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 3rem 1rem;
-}
-.notfound-code {
-  display: flex; align-items: center; gap: 0.04em;
-  margin: 0;
-  font-size: clamp(6rem, 22vw, 11rem); line-height: 1;
-  color: var(--pitch-dark);
-}
-.notfound-ball { width: 0.78em; height: 0.78em; color: var(--pitch); }
-.notfound-card {
-  width: 26px; height: 36px; margin: 1.25rem 0 0.75rem;
-  background: var(--yellow); border-radius: 4px;
-  transform: rotate(8deg);
-}
-.notfound h2 { margin-bottom: 0.5rem; }
-.notfound p { max-width: 38ch; margin-bottom: 1.5rem; color: var(--muted); }
-
-/* ===== About : sections supplémentaires ===== */
-.about-section { margin-top: 2rem; }
-.about-card p { max-width: 70ch; }
-
-.feature-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .feature {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--pitch);
-  border-radius: var(--radius);
-  padding: 1rem 1.1rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent-2);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--t), box-shadow var(--t);
 }
-.feature-num { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; line-height: 1; color: var(--pitch); }
-.feature h3 { margin: 0.4rem 0 0.25rem; }
-.feature p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+.feature:hover { border-color: var(--accent); box-shadow: var(--shadow-2); }
+.feature-num {
+  font-family: var(--font-score);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent-2);
+}
+.feature h3 { margin: 0.5rem 0 0.3rem; }
+.feature p { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
 
 .tech-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 .tech-list li {
-  padding: 0.35rem 0.85rem; border-radius: 999px;
-  font-weight: 600; font-size: 0.9rem;
-  background: #d9efe3; color: var(--pitch-dark);
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.team-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.6rem 1.5rem; margin: 0; }
+.team-list dt { font-weight: 600; color: var(--text-muted); }
+.team-list dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ============ Page 404 ============ */
+.notfound {
+  min-height: 68vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+.notfound-code {
+  display: flex;
+  align-items: center;
+  gap: 0.04em;
+  margin: 0;
+  font-size: clamp(5.5rem, 20vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--accent);
+}
+.notfound-ball { width: 0.78em; height: 0.78em; color: var(--accent-2); }
+.notfound-card {
+  position: relative;
+  width: 30px;
+  height: 42px;
+  margin: 1.75rem 0 1rem;
+  border-radius: 4px;
+  background: linear-gradient(155deg, #b4484d, var(--danger));
+  box-shadow: 0 6px 16px rgba(156, 50, 56, 0.22);
+  transform: rotate(9deg);
+}
+.notfound-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px 5px auto;
+  height: 12px;
+  border-left: 2px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+  border-right: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 0 0 6px 6px;
+}
+.notfound h2 { margin-bottom: 0.5rem; }
+.notfound p { max-width: 40ch; margin: 0 0 1.75rem; color: var(--text-muted); }
+
+/* ============ Responsive ============ */
+@media (max-width: 720px) {
+  .page-head { padding-right: 0; background-image: none; }
+  .match-main {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 1.1rem 0.9rem;
+  }
+  .match-team { font-size: 1.05rem; }
+  .match-logo { width: 24px; height: 24px; }
+  .match-center { min-width: 72px; }
+  .match-center::before { width: 64px; height: 64px; }
+  .match-foot { padding: 0.7rem 0.9rem; }
 }
 
-.team-list { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; margin: 0; }
-.team-list dt { font-weight: 600; color: var(--muted); }
-.team-list dd { margin: 0; }
-
 @media (max-width: 520px) {
-  .team-list { grid-template-columns: 1fr; gap: 0; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-list { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
   .team-list dd { margin-bottom: 0.6rem; }
+  .match-team { font-size: 0.95rem; }
+  .match-vs { font-size: 1.1rem; padding: 0.15rem 0.6rem; }
+  .match-date { font-size: 0.75rem; }
+}
+
+@media (max-width: 380px) {
+  .stats-grid { grid-template-columns: minmax(0, 1fr); }
+  .match-logo { width: 20px; height: 20px; }
+  .match-center { min-width: 62px; }
+  .match-center::before { width: 54px; height: 54px; }
 }
