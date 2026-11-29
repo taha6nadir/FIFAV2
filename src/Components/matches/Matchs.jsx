@@ -1,21 +1,139 @@
-import MatchCard from "./MatchCard";
-import { store } from "../../Redux/store";
+import { useEffect, useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Link, useNavigate } from "react-router-dom";
+import { fetchMatchs } from "../../Redux/ActionsCreator";
+import ListToolbar from "../common/ListToolbar";
+import Loader from "../common/Loader";
 import "../../styles/home.css";
 
 export default function Matchs() {
-  // const  matchs = store.getState().match;
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { matchs, loading, error } = useSelector((state) => state.match);
+  const [search, setSearch] = useState("");
+  const [league, setLeague] = useState("");
+  const [status, setStatus] = useState("");
+
+  useEffect(() => {
+    dispatch(fetchMatchs());
+  }, [dispatch]);
+
+  const leagueOptions = useMemo(() => {
+    const options = new Map();
+    matchs.forEach((match) => {
+      if (match.league) options.set(match.league, match.leagueName || match.league);
+    });
+    return [...options.entries()].map(([value, label]) => ({ value, label }));
+  }, [matchs]);
+
+  const filtered = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return matchs.filter((match) => {
+      const matchesSearch =
+        !query ||
+        [match.homeClub, match.awayClub]
+          .some((value) => String(value ?? "").toLowerCase().includes(query));
+      return (
+        matchesSearch &&
+        (!league || match.league === league) &&
+        (!status || match.status === status)
+      );
+    });
+  }, [matchs, search, league, status]);
+
+  const reset = () => {
+    setSearch("");
+    setLeague("");
+    setStatus("");
+  };
+
+  const handleFilterChange = (name, value) => {
+    if (name === "league") setLeague(value);
+    if (name === "status") setStatus(value);
+  };
+
   return (
     <main className="container">
       <div className="page-head">
         <h1>Matchs</h1>
-        <p className="page-sub">Résultats et rencontres à venir de la saison.</p>
+        <p className="page-sub">{matchs.length} matchs créés.</p>
+        <div className="page-actions">
+          <Link to="/matchs/ajouter" className="btn btn-primary">
+            Ajouter un match
+          </Link>
+        </div>
       </div>
 
-      <div className="match-list">
-        {/* {matchs.map((match) => ( */}
-          {/* <MatchCard key={match.id} match={match} /> */}
-        {/* ))} */}
-      </div>
+      {loading && <Loader />}
+      {error && <p className="alert alert-error">{error}</p>}
+
+      <ListToolbar
+        search={search}
+        onSearchChange={setSearch}
+        searchPlaceholder="Rechercher un match..."
+        filters={[
+          {
+            name: "league",
+            label: "Championnat",
+            value: league,
+            options: [
+              { value: "", label: "Tous les championnats" },
+              ...leagueOptions,
+            ],
+          },
+          {
+            name: "status",
+            label: "Statut",
+            value: status,
+            options: [
+              { value: "", label: "Tous les statuts" },
+              { value: "à venir", label: "à venir" },
+              { value: "en cours", label: "en cours" },
+              { value: "terminé", label: "terminé" },
+            ],
+          },
+        ]}
+        onFilterChange={handleFilterChange}
+        onReset={reset}
+        count={filtered.length}
+        total={matchs.length}
+      />
+
+      {filtered.length === 0 ? (
+        <p className="empty-state">Aucun match ne correspond à votre recherche.</p>
+      ) : (
+        <div className="grid">
+          {filtered.map((match) => (
+            <article className="card entity-card" key={match.id}>
+              <h3 className="entity-title">{match.homeClub} — {match.awayClub}</h3>
+              <span className={`badge ${match.status === "terminé" ? "badge-ok" : match.status === "en cours" ? "badge-warn" : ""}`}>
+                {match.status}
+              </span>
+              {match.status === "terminé" && (
+                <p className="match-result">
+                  {match.homeScore} - {match.awayScore}
+                </p>
+              )}
+              <div className="entity-actions">
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => navigate(`/matchs/${match.id}`)}
+                >
+                  Détails
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => navigate(`/matchs/${match.id}/modifier`)}
+                >
+                  Modifier
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </main>
   );
 }

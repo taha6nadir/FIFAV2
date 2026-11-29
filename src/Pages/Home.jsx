@@ -1,4 +1,3 @@
-import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import "../styles/common.css";
 import "../styles/home.css";

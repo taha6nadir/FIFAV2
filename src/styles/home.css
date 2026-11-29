@@ -16,6 +16,15 @@
 
 .details-stats { margin: 1.25rem 0 0; }
 .details-stats .stat-value { font-size: 2rem; }
+.club-logo { display: block; width: 48px; height: 48px; object-fit: contain; margin-bottom: 0.6rem; }
+.club-logo-large { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; }
+.player-photo { display: block; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-bottom: 0.6rem; background: var(--line); }
+.player-photo-large { width: 88px; height: 88px; margin-bottom: 0; flex-shrink: 0; }
+.player-photo-fallback { display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--red); }
+.match-result { margin: 0.6rem 0 0; font-size: 1.5rem; font-weight: 700; }
+.match-score-cards { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; }
+.match-score-card { flex: 1 1 220px; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
+.match-score { font-size: 2.5rem; font-weight: 700; color: var(--red); }
 
 /* ===== Carte de match (reutilisable dans MatchList) ===== */
 .match-list { display: grid; gap: 1rem; }
