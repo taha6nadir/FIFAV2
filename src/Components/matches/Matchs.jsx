@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
-import { fetchMatchs } from "../../Redux/ActionsCreator";
+import { fetchclubs, fetchMatchs } from "../../Redux/ActionsCreator";
 import ListToolbar from "../common/ListToolbar";
 import Loader from "../common/Loader";
 import "../../styles/home.css";
@@ -10,13 +10,20 @@ export default function Matchs() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { matchs, loading, error } = useSelector((state) => state.match);
+  const clubs = useSelector((state) => state.clubs.clubs);
   const [search, setSearch] = useState("");
   const [league, setLeague] = useState("");
   const [status, setStatus] = useState("");
 
   useEffect(() => {
     dispatch(fetchMatchs());
+    dispatch(fetchclubs());
   }, [dispatch]);
+
+  const logosByClub = useMemo(
+    () => new Map(clubs.map((club) => [club.name, club.logo])),
+    [clubs]
+  );
 
   const leagueOptions = useMemo(() => {
     const options = new Map();
@@ -105,7 +112,21 @@ export default function Matchs() {
         <div className="grid">
           {filtered.map((match) => (
             <article className="card entity-card" key={match.id}>
-              <h3 className="entity-title">{match.homeClub} — {match.awayClub}</h3>
+              <h3 className="entity-title match-card-teams">
+                <span className="match-card-team match-card-team-home">
+                  {logosByClub.get(match.homeClub) && (
+                    <img className="club-logo-inline" src={logosByClub.get(match.homeClub)} alt="" />
+                  )}
+                  <span className="match-card-name">{match.homeClub}</span>
+                </span>
+                <span className="match-card-sep">—</span>
+                <span className="match-card-team match-card-team-away">
+                  <span className="match-card-name">{match.awayClub}</span>
+                  {logosByClub.get(match.awayClub) && (
+                    <img className="club-logo-inline" src={logosByClub.get(match.awayClub)} alt="" />
+                  )}
+                </span>
+              </h3>
               <span className={`badge ${match.status === "terminé" ? "badge-ok" : match.status === "en cours" ? "badge-warn" : ""}`}>
                 {match.status}
               </span>

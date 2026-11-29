@@ -39,9 +39,17 @@
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
   padding: 1.25rem 1.25rem 1rem;
 }
-.match-team { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
-.match-team-home { text-align: right; }
-.match-team-away { text-align: left; }
+.match-team { display: flex; align-items: center; gap: 0.45rem; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+.match-team-home { justify-content: flex-end; text-align: right; }
+.match-team-away { justify-content: flex-start; text-align: left; }
+.match-logo { width: 30px; height: 30px; object-fit: contain; flex-shrink: 0; }
+.match-card-teams { display: flex; align-items: center; flex-wrap: nowrap; gap: 0.35rem; margin: 0 0 0.6rem; font-size: 1rem; line-height: 1.2; }
+.match-card-team { display: inline-flex; align-items: center; gap: 0.3rem; min-width: 0; flex: 1 1 0; }
+.match-card-team-home { justify-content: flex-end; text-align: right; }
+.match-card-team-away { justify-content: flex-start; text-align: left; }
+.match-card-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.match-card-sep { flex-shrink: 0; color: var(--muted); }
+.club-logo-inline { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; }
 .match-center { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; min-width: 90px; }
 .match-vs { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--white); background: var(--pitch); padding: 0.1rem 0.7rem; border-radius: 999px; }
 .match-date { font-size: 0.85rem; color: var(--muted); }
