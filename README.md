@@ -1,6 +1,7 @@
 # FIFA Manager
 
-Application web de gestion des compétitions de football : championnats, clubs, joueurs et matchs. Le projet est réalisé dans le cadre du TP9 **React / Redux / FIFA**.
+Application web de gestion des compétitions de football : championnats, clubs, joueurs et matchs.
+ **React / Redux / FIFA**.
 
 Les données initiales sont récupérées depuis l’API publique [worldcup26.ir](https://worldcup26.ir/) et stockées dans le store Redux. Les ajouts, modifications et suppressions restent locaux côté client.
 
@@ -24,21 +25,6 @@ Les données initiales sont récupérées depuis l’API publique [worldcup26.ir
 - Redux Thunk
 - React Router
 - CSS
-
-## Démarrage
-
-```bash
-npm install
-npm start
-```
-
-Ouvrir ensuite [http://localhost:3000](http://localhost:3000).
-
-Pour générer la version de production :
-
-```bash
-npm run build
-```
 
 ## Connexion
 
