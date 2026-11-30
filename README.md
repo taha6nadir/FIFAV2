@@ -90,50 +90,98 @@ Les routes d’ajout et de modification utilisent les suffixes `/ajouter` et `/:
 
 ## Captures d’écran
 
-### Connexion
+Les images ci-dessous sont affichées directement dans le README.
 
-![Page de connexion](docs/screenshots/01-login.png)
+### Authentification
 
-### Inscription
+<p align="center">
+  <img src="docs/screenshots/01-login.png" alt="Page de connexion" width="800">
+</p>
 
-![Page d’inscription](docs/screenshots/02-register.png)
+<p align="center">
+  <img src="docs/screenshots/02-register.png" alt="Page d’inscription" width="800">
+</p>
 
 ### Tableau de bord
 
-![Tableau de bord](docs/screenshots/03-dashboard.png)
+<p align="center">
+  <img src="docs/screenshots/03-dashboard.png" alt="Tableau de bord" width="800">
+</p>
 
 ### Championnats
 
-![Liste des championnats](docs/screenshots/04-leagues.png)
+<p align="center">
+  <img src="docs/screenshots/04-leagues.png" alt="Liste des championnats" width="800">
+</p>
 
-### Détail d’un championnat
+<p align="center">
+  <img src="docs/screenshots/05-league-details.png" alt="Détail d’un championnat" width="800">
+</p>
 
-![Détail du championnat](docs/screenshots/05-league-details.png)
+<p align="center">
+  <img src="docs/screenshots/13-add-league.png" alt="Formulaire d’ajout d’un championnat" width="800">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/14-edit-league.png" alt="Formulaire de modification d’un championnat" width="800">
+</p>
 
 ### Clubs
 
-![Liste des clubs](docs/screenshots/06-clubs.png)
+<p align="center">
+  <img src="docs/screenshots/06-clubs.png" alt="Liste des clubs" width="800">
+</p>
 
-### Détail d’un club
+<p align="center">
+  <img src="docs/screenshots/07-club-details.png" alt="Détail d’un club" width="800">
+</p>
 
-![Détail du club](docs/screenshots/07-club-details.png)
+<p align="center">
+  <img src="docs/screenshots/15-add-club.png" alt="Formulaire d’ajout d’un club" width="800">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/16-edit-club.png" alt="Formulaire de modification d’un club" width="800">
+</p>
 
 ### Joueurs
 
-![Liste des joueurs](docs/screenshots/08-players.png)
+<p align="center">
+  <img src="docs/screenshots/08-players.png" alt="Liste des joueurs" width="800">
+</p>
 
-### Détail d’un joueur
+<p align="center">
+  <img src="docs/screenshots/09-player-details.png" alt="Détail d’un joueur" width="800">
+</p>
 
-![Détail du joueur](docs/screenshots/09-player-details.png)
+<p align="center">
+  <img src="docs/screenshots/17-add-player.png" alt="Formulaire d’ajout d’un joueur" width="800">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/18-edit-player.png" alt="Formulaire de modification d’un joueur" width="800">
+</p>
 
 ### Matchs
 
-![Liste des matchs](docs/screenshots/10-matchs.png)
+<p align="center">
+  <img src="docs/screenshots/10-matchs.png" alt="Liste des matchs" width="800">
+</p>
 
-### Détail d’un match
+<p align="center">
+  <img src="docs/screenshots/11-match-details.png" alt="Détail d’un match" width="800">
+</p>
 
-![Détail du match](docs/screenshots/11-match-details.png)
+<p align="center">
+  <img src="docs/screenshots/19-add-match.png" alt="Formulaire d’ajout d’un match" width="800">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/20-edit-match.png" alt="Formulaire de modification d’un match" width="800">
+</p>
 
 ### À propos
 
-![Page à propos](docs/screenshots/12-about.png)
+<p align="center">
+  <img src="docs/screenshots/12-about.png" alt="Page à propos" width="800">
+</p>
