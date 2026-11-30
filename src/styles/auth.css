@@ -1,9 +1,10 @@
-/* ============ Split auth : vrai terrain, formulaire sobre ============ */
+/* ============ Split auth : panneau scoreboard carré ============ */
 .auth {
   min-height: 100vh;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  background: var(--bg);
+  gap: 1.5rem;
+  padding: 1.5rem;
 }
 
 .auth-pitch {
@@ -12,40 +13,17 @@
   flex-direction: column;
   justify-content: flex-end;
   min-width: 0;
-  padding: clamp(2rem, 5vw, 4rem);
-  color: #f5f2ea;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  color: #ffffff;
   background:
-    repeating-linear-gradient(90deg, transparent 0 12%, rgba(245, 242, 234, 0.028) 12% 24%),
-    linear-gradient(150deg, #1b4a35 0%, #153a2b 55%, #0f2b20 100%);
+    radial-gradient(circle at 82% 8%, rgba(22, 128, 60, 0.3), transparent 42%),
+    radial-gradient(circle at 10% 90%, rgba(101, 163, 13, 0.16), transparent 45%),
+    linear-gradient(160deg, #123a24 0%, #0b2718 55%, #06140d 100%);
+  border-top: 4px solid var(--accent-2);
+  border-radius: var(--r-card);
   overflow: hidden;
   isolation: isolate;
 }
-/* bandes de tonte + cercle central */
-.auth-pitch::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: repeating-linear-gradient(
-    90deg,
-    transparent 0 11.5%,
-    rgba(245, 242, 234, 0.07) 11.5% 11.8%
-  );
-}
-.auth-pitch::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 42%;
-  z-index: -1;
-  width: min(58%, 26rem);
-  aspect-ratio: 1;
-  border: 1px solid rgba(245, 242, 234, 0.2);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 1px rgba(245, 242, 234, 0.06) inset;
-}
-
 .auth-pitch svg {
   position: absolute;
   inset: 0;
@@ -53,42 +31,61 @@
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: rgba(245, 242, 234, 0.3);
+  stroke: rgba(255, 255, 255, 0.12);
   stroke-width: 2;
 }
-.auth-pitch-text {
-  position: relative;
-  max-width: 24rem;
-}
+.auth-pitch-text { position: relative; max-width: 26rem; }
 .auth-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: #f5f2ea;
+  gap: 0.5rem;
+  font-size: 0;
   margin-bottom: 1.25rem;
 }
 .auth-brand::before {
   content: "";
-  width: 9px;
-  height: 9px;
+  flex: none;
+  width: 10px;
+  height: 10px;
   background: var(--accent-2);
-  border-radius: 1px;
+}
+.auth-brand::after {
+  content: "FIFA MANAGER";
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
 }
 .auth-pitch h2 {
-  font-size: clamp(2rem, 4.2vw, 3.2rem);
-  line-height: 1.1;
+  font-size: 0;
+  line-height: 1;
   margin-bottom: 0.9rem;
+}
+.auth-pitch h2::before {
+  content: "LE MATCH COMMENCE ICI.";
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   color: #ffffff;
 }
 .auth-pitch p {
   margin: 0;
-  max-width: 34ch;
-  color: rgba(245, 242, 234, 0.82);
+  font-size: 0;
+}
+.auth-pitch p::before {
+  content: "Championnats, clubs, joueurs et matchs : prenez les rênes depuis le bord du terrain.";
+  display: block;
+  max-width: 36ch;
+  font-family: var(--font-body);
   font-size: 0.98rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .auth-panel {
@@ -96,16 +93,15 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  padding: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(0.5rem, 2vw, 1.5rem);
 }
 .auth-form {
   width: min(460px, 100%);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: 0 clamp(1.25rem, 3vw, 1.9rem) clamp(1.5rem, 3vw, 2rem);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
-  border-radius: var(--r-md);
-  box-shadow: var(--shadow-1);
+  border: 2px solid var(--text);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-2);
   animation: auth-in 200ms var(--ease) both;
 }
 @keyframes auth-in {
@@ -113,15 +109,24 @@
   to { opacity: 1; transform: none; }
 }
 .auth-form h1 {
-  margin-bottom: 0.35rem;
-  color: var(--accent);
+  position: relative;
+  margin: 0 calc(-1 * clamp(1.25rem, 3vw, 1.9rem)) 1.1rem;
+  padding: 0.85rem clamp(1.25rem, 3vw, 1.9rem);
+  color: #ffffff;
+  background: var(--text);
+  font-size: clamp(2.2rem, 4vw, 2.8rem);
+}
+.auth-form h1::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 26px;
+  height: 100%;
+  background: var(--accent-2);
 }
 .auth-form .field label { color: var(--text-muted); }
-.auth-sub {
-  color: var(--text-muted);
-  margin-bottom: 1.75rem;
-  font-size: 0.95rem;
-}
+.auth-sub { color: var(--text-muted); margin: 0 0 1.6rem; font-size: 0.95rem; }
 .auth-switch {
   margin: 1.35rem 0 0;
   font-size: 0.92rem;
@@ -131,17 +136,17 @@
 .auth-switch a { font-weight: 600; }
 
 @media (max-width: 900px) {
-  .auth { grid-template-columns: minmax(0, 1fr); }
-  .auth-pitch { min-height: 210px; padding: 2rem 1.5rem 1.75rem; }
-  .auth-pitch::after { top: 38%; }
+  .auth { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1rem; }
+  .auth-pitch { min-height: 210px; padding: 1.75rem 1.5rem 1.5rem; }
   .auth-pitch-text { max-width: 32rem; }
-  .auth-pitch h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
-  .auth-pitch p { font-size: 0.9rem; }
-  .auth-panel { padding: 1.25rem 1rem 2rem; }
+  .auth-pitch h2::before { font-size: clamp(1.9rem, 6vw, 2.6rem); }
+  .auth-pitch p::before { font-size: 0.9rem; }
+  .auth-panel { padding: 0.5rem 0; }
 }
 
 @media (max-width: 380px) {
-  .auth-pitch { min-height: 190px; padding: 1.5rem 1.1rem; }
+  .auth { padding: 0.75rem; }
+  .auth-pitch { min-height: 190px; padding: 1.4rem 1.1rem; }
   .auth-brand { margin-bottom: 0.75rem; }
   .auth-form { padding: 1.25rem 1rem; }
 }

@@ -1,7 +1,7 @@
 /* Base secondaire (non importée : global.css est la source de vérité) */
 body {
   margin: 0;
-  font-family: var(--font-body, "Source Sans 3", "Segoe UI", system-ui, sans-serif);
+  font-family: var(--font-body, "Inter", system-ui, sans-serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
